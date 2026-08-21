@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // SQLite for local dev. Swap provider to "postgresql" and point DATABASE_URL
+  // at a Postgres instance to move to production.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Note: SQLite's Prisma connector has no native Json type, so the *Json
+// fields below store JSON.stringify'd text and are parsed/serialized in
+// application code (see lib/pipeline.ts). Swapping `provider` to
+// "postgresql" lets these become native `Json` columns if desired.
+model Run {
+  id               String   @id @default(cuid())
+  createdAt        DateTime @default(now())
+  targetUrl        String
+  srsText          String
+  domSnapshot      String
+  requirements     String
+  initialTestCases String
+  refinedTestCases String
+  metricsInitial   String
+  metricsRefined   String
+  llmModel         String
+  notes            String?
+
+  // Records which DOM Filter submodules were enabled for this run, to support
+  // future ablation studies (RQ3): { gapDetector, validationAugmenter, edgeCaseAugmenter, consistencyChecker }
+  filterConfig     String
+}

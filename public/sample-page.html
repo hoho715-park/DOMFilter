@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>DOM Filter 데모 — 회원가입</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 560px;
+        margin: 40px auto;
+        padding: 0 20px;
+        color: #1a1a1a;
+      }
+      label {
+        display: block;
+        margin-top: 16px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea {
+        display: block;
+        width: 100%;
+        padding: 8px;
+        margin-top: 4px;
+        box-sizing: border-box;
+      }
+      button {
+        margin-top: 20px;
+        padding: 10px 16px;
+      }
+      .hidden-promo {
+        display: none;
+      }
+      nav a {
+        margin-right: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/">홈</a>
+      <a href="/pricing">요금제</a>
+      <a href="/support">고객지원</a>
+    </nav>
+
+    <h1>계정 만들기</h1>
+    <form>
+      <label for="full-name">이름</label>
+      <input id="full-name" name="fullName" type="text" required maxlength="80" />
+
+      <label for="email">이메일 주소</label>
+      <input id="email" name="email" type="email" required />
+
+      <label for="password">비밀번호</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        required
+        minlength="8"
+        pattern=".{8,}"
+      />
+
+      <label for="age">나이</label>
+      <input id="age" name="age" type="number" min="13" max="120" />
+
+      <label for="bio">한줄 소개</label>
+      <textarea id="bio" name="bio" maxlength="280" placeholder="자신을 소개해주세요"></textarea>
+
+      <label for="country">국가</label>
+      <select id="country" name="country">
+        <option value="">국가를 선택하세요</option>
+        <option value="kr">대한민국</option>
+        <option value="us">미국</option>
+        <option value="jp">일본</option>
+      </select>
+
+      <label><input type="checkbox" name="newsletter" /> 뉴스레터 구독</label>
+
+      <label>요금제</label>
+      <label><input type="radio" name="plan" value="free" checked /> 무료</label>
+      <label><input type="radio" name="plan" value="pro" /> 프로</label>
+
+      <label for="avatar">프로필 사진</label>
+      <input id="avatar" name="avatar" type="file" accept="image/*" />
+
+      <label for="referral">추천인 코드</label>
+      <input id="referral" name="referral" type="text" readonly value="LOCKED-UNTIL-VERIFIED" />
+
+      <div class="hidden-promo">
+        <label for="promo">프로모션 코드</label>
+        <input id="promo" name="promo" type="text" hidden />
+      </div>
+
+      <label for="terms-checkbox">
+        <input id="terms-checkbox" type="checkbox" required /> 이용약관에 동의합니다
+      </label>
+
+      <button type="submit">계정 생성</button>
+      <button type="button" disabled>임시 저장 (준비 중)</button>
+    </form>
+  </body>
+</html>
