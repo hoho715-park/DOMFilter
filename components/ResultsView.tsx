@@ -41,9 +41,17 @@ export function ResultsView({ run }: { run: RunDetail }) {
         )}
         <button
           onClick={() =>
-            downloadJson(`dom-filter-run-${run.id}-refined.json`, run.refinedTestCases)
+            downloadJson(`dom-filter-run-${run.id}-initial.json`, run.initialTestCases)
           }
           className="ml-auto rounded border border-base-border px-3 py-1.5 text-base-text hover:border-accent-teal hover:text-accent-teal transition-colors"
+        >
+          초기 Test Case 다운로드 (JSON)
+        </button>
+        <button
+          onClick={() =>
+            downloadJson(`dom-filter-run-${run.id}-refined.json`, run.refinedTestCases)
+          }
+          className="rounded border border-base-border px-3 py-1.5 text-base-text hover:border-accent-teal hover:text-accent-teal transition-colors"
         >
           정제된 Test Case 다운로드 (JSON)
         </button>
